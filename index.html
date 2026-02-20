@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DecentroNet - Futuristic Edition</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+}
+
+/* HEADER */
+.header{
+text-align:center;
+padding:30px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.header h1{
+margin:0;
+font-size:40px;
+color:#00f7ff;
+letter-spacing:2px;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:center;
+gap:20px;
+padding:15px;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(8px);
+flex-wrap:wrap;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+padding:8px 15px;
+border-radius:20px;
+transition:0.3s;
+cursor:pointer;
+}
+
+.navbar a:hover{
+background:#00f7ff;
+color:black;
+transform:scale(1.05);
+}
+
+/* CONTAINER */
+.container{
+max-width:1000px;
+margin:30px auto;
+padding:20px;
+}
+
+/* CONTENT */
+.content{display:none;animation:fade 0.4s ease;}
+.visible{display:block;}
+
+input{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border:none;
+border-radius:8px;
+background:rgba(255,255,255,0.1);
+color:white;
+}
+
+input::placeholder{color:#ccc;}
+
+button{
+width:100%;
+padding:10px;
+border:none;
+border-radius:8px;
+background:#00f7ff;
+color:black;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+margin-bottom:10px;
+}
+
+button:hover{
+background:#00c3ff;
+transform:translateY(-2px);
+}
+
+/* POST CARD */
+.post{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border-radius:15px;
+padding:20px;
+margin-bottom:20px;
+border:1px solid rgba(255,255,255,0.1);
+transition:0.3s;
+}
+
+.post:hover{
+transform:scale(1.02);
+border:1px solid #00f7ff;
+}
+
+img{
+max-width:100%;
+border-radius:10px;
+margin-top:10px;
+}
+
+.small{font-size:12px;color:#aaa;}
+
+/* HOME PAGE */
+.hero{text-align:center;margin-bottom:40px;}
+.glow{
+font-size:50px;
+color:#00f7ff;
+animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+from{text-shadow:0 0 10px #00f7ff;}
+to{text-shadow:0 0 25px #00f7ff,0 0 50px #00c3ff;}
+}
+.tagline{font-size:18px;color:#ccc;margin-bottom:20px;}
+
+.home-buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:40px;
+}
+
+.stats{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-bottom:40px;
+}
+
+.stat-card{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:15px;
+width:200px;
+text-align:center;
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.1);
+transition:0.3s;
+}
+
+.stat-card:hover{
+transform:scale(1.05);
+border:1px solid #00f7ff;
+}
+
+.features{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.feature-card{
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:15px;
+width:280px;
+text-align:center;
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.1);
+transition:0.3s;
+}
+
+.feature-card:hover{
+transform:translateY(-5px);
+border:1px solid #00f7ff;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>🌐 DecentroNet</h1>
+<p>Blockchain Secured Social Platform</p>
+</div>
+
+<div class="navbar">
+<a onclick="show('home')">Home</a>
+<a onclick="show('signup')">Signup</a>
+<a onclick="show('login')">Login</a>
+<a onclick="show('post')">Post</a>
+<a onclick="show('feed')">Feed</a>
+<a onclick="show('chain')">Blockchain</a>
+</div>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home" class="content visible">
+
+<div class="hero">
+<h1 class="glow">DecentroNet</h1>
+<p class="tagline">The Future of Decentralized Social Interaction</p>
+<div class="home-buttons">
+<button onclick="show('signup')">Get Started</button>
+<button onclick="show('feed')">Explore Feed</button>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat-card">
+<h2 id="homeUsers">0</h2>
+<p>Total Users</p>
+</div>
+<div class="stat-card">
+<h2 id="homeBlocks">0</h2>
+<p>Blocks Created</p>
+</div>
+</div>
+
+<div class="features">
+<div class="feature-card">
+<h3>🔐 SHA-256 Security</h3>
+<p>Every post is secured with blockchain hashing.</p>
+</div>
+<div class="feature-card">
+<h3>🌍 Global Feed</h3>
+<p>Interact in a decentralized social ecosystem.</p>
+</div>
+<div class="feature-card">
+<h3>⛓ Transparent Explorer</h3>
+<p>Verify block integrity and hash links.</p>
+</div>
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+<div id="signup" class="content">
+<h2>Create Account</h2>
+<input id="newUser" placeholder="Username">
+<input id="newPass" type="password" placeholder="Password">
+<button onclick="signup()">Signup</button>
+<p id="signupMsg"></p>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="content">
+<h2>Login</h2>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginMsg"></p>
+</div>
+
+<!-- POST -->
+<div id="post" class="content">
+<h2>Create Post</h2>
+<input id="message" placeholder="Write something...">
+<input type="file" id="imageFile" accept="image/*">
+<label><input type="checkbox" id="privatePost"> Private Post</label>
+<button onclick="preview()">Preview Image</button>
+<button onclick="addBlock()">Post to Blockchain</button>
+<img id="previewImg" style="display:none;">
+</div>
+
+<!-- FEED -->
+<div id="feed" class="content">
+<h2>🌍 Global Feed</h2>
+<div id="feedContainer"></div>
+</div>
+
+<!-- BLOCKCHAIN -->
+<div id="chain" class="content">
+<h2>⛓ Blockchain Explorer</h2>
+<div id="chainContainer"></div>
+</div>
+
+</div>
+
+<script>
+
+/* NAVIGATION */
+function show(id){
+document.querySelectorAll('.content').forEach(c=>c.classList.remove('visible'));
+document.getElementById(id).classList.add('visible');
+if(id==='feed') loadFeed();
+if(id==='chain') loadChain();
+if(id==='home') loadHomeStats();
+}
+
+/* AUTH */
+function signup(){
+let users=JSON.parse(localStorage.getItem("users")||"{}");
+if(users[newUser.value]){signupMsg.textContent="User exists!";return;}
+users[newUser.value]=newPass.value;
+localStorage.setItem("users",JSON.stringify(users));
+signupMsg.textContent="Signup successful!";
+}
+
+function login(){
+let users=JSON.parse(localStorage.getItem("users")||"{}");
+if(users[user.value]===pass.value){
+localStorage.setItem("currentUser",user.value);
+alert("Login successful!");
+}else{
+loginMsg.textContent="Invalid credentials!";
+}
+}
+
+/* IMAGE PREVIEW */
+function preview(){
+let file=imageFile.files[0];
+if(!file)return;
+let reader=new FileReader();
+reader.onload=e=>{
+previewImg.src=e.target.result;
+previewImg.style.display="block";
+}
+reader.readAsDataURL(file);
+}
+
+/* SHA256 */
+async function sha256(data){
+const buffer=new TextEncoder().encode(data);
+const hashBuffer=await crypto.subtle.digest('SHA-256',buffer);
+return Array.from(new Uint8Array(hashBuffer)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+/* ADD BLOCK */
+async function addBlock(){
+let user=localStorage.getItem("currentUser");
+if(!user){alert("Login first!");return;}
+
+let chain=JSON.parse(localStorage.getItem("blockchain")||"[]");
+let prevHash=chain.length?chain[chain.length-1].hash:"0";
+
+let data={
+author:user,
+message:privatePost.checked?btoa(message.value):message.value,
+private:privatePost.checked,
+image:previewImg.src,
+timestamp:Date.now(),
+likes:0,
+votes:0,
+comments:[]
+};
+
+let hash=await sha256(JSON.stringify(data)+prevHash);
+
+let block={
+index:chain.length,
+previousHash:prevHash,
+hash:hash,
+data:data
+};
+
+chain.push(block);
+localStorage.setItem("blockchain",JSON.stringify(chain));
+
+alert("Block added successfully!");
+message.value="";
+previewImg.style.display="none";
+}
+
+/* LOAD FEED */
+function loadFeed(){
+let chain=JSON.parse(localStorage.getItem("blockchain")||"[]");
+let user=localStorage.getItem("currentUser");
+feedContainer.innerHTML="";
+
+chain.slice().reverse().forEach(block=>{
+let d=block.data;
+if(d.private && d.author!==user)return;
+let msg=d.private?atob(d.message):d.message;
+
+let div=document.createElement("div");
+div.className="post";
+div.innerHTML=`
+<strong>${d.author}</strong>
+<p>${msg}</p>
+${d.image?`<img src="${d.image}">`:""}
+<p>❤️ ${d.likes} | 🗳 ${d.votes}</p>
+<button onclick="like(${block.index})">Like</button>
+<button onclick="vote(${block.index})">Vote</button>
+<input id="c${block.index}" placeholder="Comment">
+<button onclick="comment(${block.index})">Comment</button>
+${d.comments.map(c=>`<p>💬 ${c}</p>`).join("")}
+<p class="small">Hash: ${block.hash}</p>
+`;
+feedContainer.appendChild(div);
+});
+}
+
+/* INTERACTIONS */
+function like(i){
+let chain=JSON.parse(localStorage.getItem("blockchain")||"[]");
+chain[i].data.likes++;
+localStorage.setItem("blockchain",JSON.stringify(chain));
+loadFeed();
+}
+
+function vote(i){
+let chain=JSON.parse(localStorage.getItem("blockchain")||"[]");
+chain[i].data.votes++;
+localStorage.setItem("blockchain",JSON.stringify(chain));
+loadFeed();
+}
+
+function comment(i){
+let chain=JSON.parse(localStorage.getItem("blockchain")||"[]");
+let input=document.getElementById("c"+i);
+chain[i].data.comments.push(input.value);
+localStorage.setItem("blockchain",JSON.stringify(chain));
+loadFeed();
+}
+
+/* BLOCKCHAIN VIEW */
+function loadChain(){
+let chain=JSON.parse(localStorage.getItem("blockchain")||"[]");
+chainContainer.innerHTML="";
+chain.forEach(b=>{
+chainContainer.innerHTML+=`
+<div class="post">
+<p><strong>Index:</strong> ${b.index}</p>
+<p><strong>Hash:</strong> ${b.hash}</p>
+<p><strong>Previous:</strong> ${b.previousHash}</p>
+</div>`;
+});
+}
+
+/* HOME STATS */
+function loadHomeStats(){
+let users=JSON.parse(localStorage.getItem("users")||"{}");
+let chain=JSON.parse(localStorage.getItem("blockchain")||"[]");
+homeUsers.textContent=Object.keys(users).length;
+homeBlocks.textContent=chain.length;
+}
+
+loadHomeStats();
+
+</script>
+
+</body>
+</html>
